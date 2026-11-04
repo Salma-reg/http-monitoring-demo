@@ -15,6 +15,8 @@ scrape_configs:
           - http://node-backend:3000
           - http://nginx:80
           - http://nginx:80/direct
+          - http://kong:8000
+          - http://kong:8000/direct
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target

@@ -1,0 +1,9 @@
+_format_version: "3.0"
+services:
+  - name: nginx-service
+    url: http://nginx:80
+    routes:
+      - name: all-traffic
+        paths:
+          - /
+        strip_path: false
