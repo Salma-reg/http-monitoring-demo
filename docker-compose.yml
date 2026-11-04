@@ -1,6 +1,18 @@
 services:
-  backend:
+  node-backend:
+    image: node:20-alpine
+    command: node /app/server.js
+    environment:
+      - DELAY_MS=0
+    volumes:
+      - ./backend/server.js:/app/server.js
+
+  nginx:
     image: nginx:alpine
+    depends_on:
+      - node-backend
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
     ports: ["8081:80"]
 
   blackbox:

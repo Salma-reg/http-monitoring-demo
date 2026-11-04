@@ -11,7 +11,10 @@ scrape_configs:
     params:
       module: [http_2xx]
     static_configs:
-      - targets: ["http://backend:80"]
+      - targets:
+          - http://node-backend:3000
+          - http://nginx:80
+          - http://nginx:80/direct
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
