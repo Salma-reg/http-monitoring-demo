@@ -1,0 +1,34 @@
+services:
+  firewall:
+    build: ./firewall
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./firewall/set-rules.sh:/set-rules.sh:ro
+
+  app-primary:
+    image: node:20-alpine
+    command: node /app/server.js
+    environment:
+      - NAME=primary
+    volumes:
+      - ./backend/server.js:/app/server.js
+
+  app-backup:
+    image: node:20-alpine
+    command: node /app/server.js
+    environment:
+      - NAME=backup
+    volumes:
+      - ./backend/server.js:/app/server.js
+
+  haproxy:
+    image: haproxy:2.9
+    depends_on:
+      - app-primary
+      - app-backup
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "8082:80"
+      - "8404:8404"

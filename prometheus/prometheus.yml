@@ -6,6 +6,10 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
+  - job_name: haproxy
+    static_configs:
+      - targets: ["haproxy:8404"]
+
   - job_name: http_probe
     metrics_path: /probe
     params:
@@ -17,6 +21,8 @@ scrape_configs:
           - http://nginx:80/direct
           - http://kong:8000
           - http://kong:8000/direct
+          - http://firewall:80
+          - http://haproxy:80
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
