@@ -32,3 +32,34 @@ services:
     ports:
       - "8082:80"
       - "8404:8404"
+
+  lan-server:
+    image: node:20-alpine
+    command: node /app/server.js
+    environment:
+      - NAME=lan
+    volumes:
+      - ./backend/server.js:/app/server.js
+    networks:
+      lan_b:
+        ipv4_address: 10.77.0.10
+
+  router:
+    build: ./router
+    command: sh /start.sh
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+    volumes:
+      - ./router/start.sh:/start.sh:ro
+      - ./router/set-netem.sh:/set-netem.sh:ro
+    networks:
+      - default
+      - lan_b
+
+networks:
+  lan_b:
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24

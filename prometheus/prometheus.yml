@@ -23,6 +23,7 @@ scrape_configs:
           - http://kong:8000/direct
           - http://firewall:80
           - http://haproxy:80
+          - http://router:80
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
