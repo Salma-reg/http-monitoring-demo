@@ -36,10 +36,4 @@ nginx (service surveillé) <- Blackbox (sonde HTTP) <- Prometheus (stockage) <- 
 - Délai : probe_duration_seconds
 - Gigue : stddev_over_time(probe_duration_seconds[1m])
 
-## Résultat
-Tableau de bord Grafana "HTTP Monitoring" : le délai est de 2 à 6 ms, la gigue d'environ 1 ms (tout est en local).
 
-![Tableau de bord](dashboard-session1.png)
-
-## Prochaine session
-HAProxy, deux backends, passerelle API.
